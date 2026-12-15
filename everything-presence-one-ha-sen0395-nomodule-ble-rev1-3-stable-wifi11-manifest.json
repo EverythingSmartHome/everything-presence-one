@@ -1,6 +1,6 @@
 {
   "name": "Everything Presence One - HA - BLE - Rev1.3 - Stable - WiFi 11 dBm",
-  "version": "1.2.17",
+  "version": "1.2.18",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-ble-rev1.3-esp32-wifi11/everything-presence-one-esp32.ota.bin",
-        "md5": "d73ff00c8c693c174541c10fb358703d"
+        "md5": "e5fc82ee5118c69e9199475cdef3753b"
       },
       "parts": [
         {

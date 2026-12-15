@@ -1,6 +1,6 @@
 {
   "name": "Everything Presence One - HA - BLE - Stable",
-  "version": "1.2.17",
+  "version": "1.2.18",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-ble-esp32/everything-presence-one-esp32.ota.bin",
-        "md5": "cb5020adf995e912b99d0bc47470b171"
+        "md5": "73ffed374af7290286985640787f9661"
       },
       "parts": [
         {

@@ -1,6 +1,6 @@
 {
   "name": "Everything Presence One - SEN0609 - HA - CO2 Rev1.6 - Stable - WiFi 11 dBm",
-  "version": "1.2.17",
+  "version": "1.2.18",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-sen0609-co2-rev1.6-esp32-wifi11/everything-presence-one-esp32.ota.bin",
-        "md5": "b79340fba0c1af22c17befe2e81d61a6"
+        "md5": "fa9f131ddc4c9c3efa2efec80c3734c6"
       },
       "parts": [
         {
