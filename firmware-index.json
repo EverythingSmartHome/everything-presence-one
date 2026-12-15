@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-24T21:18:09.044Z",
+  "generatedAt": "2026-12-15T01:42:57.601Z",
   "product": {
     "id": "everything-presence-one",
     "displayName": "Everything Presence One",
@@ -10,7 +10,7 @@
     {
       "version": "1.2.17",
       "channel": "stable",
-      "releaseDate": "2026-11-24",
+      "releaseDate": "2026-12-15",
       "releaseNotes": "",
       "minPreviousVersion": "1.0.0",
       "variants": [
@@ -299,7 +299,7 @@
     {
       "version": "1.2.17",
       "channel": "beta",
-      "releaseDate": "2026-11-24",
+      "releaseDate": "2026-12-15",
       "releaseNotes": "",
       "minPreviousVersion": "1.0.0",
       "variants": [
@@ -476,7 +476,7 @@
     {
       "version": "1.2.17",
       "channel": "stable-wifi11",
-      "releaseDate": "2026-11-24",
+      "releaseDate": "2026-12-15",
       "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile.",
       "minPreviousVersion": "1.0.0",
       "variants": [

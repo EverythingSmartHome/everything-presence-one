@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-esp32-wifi11/everything-presence-one-esp32.ota.bin",
-        "md5": "c3ce841759fef136d99063864ba2c633"
+        "md5": "8d2058ed37043d1d5829705293469b29"
       },
       "parts": [
         {
