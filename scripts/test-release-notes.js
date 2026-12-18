@@ -11,6 +11,10 @@ function generate(version) {
   return JSON.parse(fs.readFileSync(path.join(dir, 'firmware-index.json')));
 }
 try {
+  const note = notes['1.3.0'].sen0609;
+  assert.match(note.summary, /^Breaking change\b/im);
+  assert.equal(note.release_url, 'https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md');
+  assert.ok(fs.existsSync(path.join(__dirname, '../release-notes/1.3.0.md')));
   const old = generate('1.2.18');
   const ota = { path: 'ep1/firmware.ota.bin', md5: 'original' };
   const builds = [{ chipFamily: 'ESP32', parts: [{ path: 'factory.bin', offset: 0 }], ota }];
