@@ -2,6 +2,8 @@ esphome:
   on_boot:
     priority: -100
     then:
+      # Moved here from everything-presence-one-base.yaml (SEN0395 has its own boot job).
+      - switch.turn_on: mmwave_sensor
       - lambda: |-
           id(sen0609_presence_mode) = id(mmwave_mode).current_option() == "Presence Detection";
       - script.execute: sen0609_normalize_range

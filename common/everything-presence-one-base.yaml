@@ -8,7 +8,8 @@ esphome:
   on_boot:
     priority: -100
     then:
-      - switch.turn_on: mmwave_sensor
+      # The radar is started from the sensor package's own on_boot
+      # (sen0395-common.yaml / sen0609-common.yaml).
       - lambda: |-
           if (std::string("${ device_config.bluetooth_enabled | lower }") == "true") {
             id(firmware_ble).publish_state("Enabled");
