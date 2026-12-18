@@ -5,6 +5,14 @@ esphome:
       - lambda: |-
           id(sen0609_presence_mode) = id(mmwave_mode).current_option() == "Presence Detection";
       - script.execute: sen0609_normalize_range
+      # Single, serialised boot job: apply the UART outputs for the current
+      # mode once, then start the radar and confirm it is running.
+      - script.execute:
+          id: sen0609_transaction
+          job: boot
+          value: 0.0
+          option: ''
+          state: false
 
 binary_sensor: 
   - platform: gpio
@@ -34,7 +42,16 @@ uart:
             for (int i = 0; i < bytes.size(); i++) {
               data += char(bytes[i]);
             }
-            
+
+            // Command replies, used by radar_verified_start.
+            if (data.find("sensor started already") != std::string::npos) {
+              id(radar_last_reply) = "started already";
+            } else if (data.find("Done") != std::string::npos) {
+              id(radar_last_reply) = "Done";
+            } else if (data.find("Error") != std::string::npos) {
+              id(radar_last_reply) = "Error";
+            }
+
             // Parse presence detection data: $DFHPD,1,,,*
             if (data.find("$DFHPD") == 0) {
               size_t comma1 = data.find(',', 6);
@@ -271,12 +288,20 @@ output:
     id: mmwave_led_output
     type: binary
     write_action:
-      - script.execute:
-          id: sen0609_transaction
-          job: mmwave_led_output_write_action
-          value: 0.0
-          option: ''
-          state: !lambda return state;
+      # LightState::setup always writes once; skip that write so it does not
+      # stop/save/start the radar while it is booting.
+      - if:
+          condition:
+            lambda: return id(sen0609_boot_done);
+          then:
+            - script.execute:
+                id: sen0609_transaction
+                job: mmwave_led_output_write_action
+                value: 0.0
+                option: ''
+                state: !lambda return state;
+          else:
+            - logger.log: "mmWave LED write skipped during boot"
 switch:
   - platform: template
     name: mmWave sensor
@@ -284,7 +309,8 @@ switch:
     disabled_by_default: True
     entity_category: config
     optimistic: true
-    restore_mode: RESTORE_DEFAULT_ON
+    # Not restored: the boot job starts the radar and publishes the real state.
+    restore_mode: DISABLED
     turn_on_action:
       - script.execute:
           id: sen0609_transaction
@@ -305,6 +331,8 @@ switch:
     entity_category: config
     disabled_by_default: true
     optimistic: true
+    # No restore: restoring would run the stop/save/start chain at every boot.
+    restore_mode: DISABLED
     turn_on_action:
       - script.execute:
           id: sen0609_transaction
@@ -326,6 +354,8 @@ switch:
     disabled_by_default: true
     optimistic: true
     assumed_state: false
+    # No restore: the boot job applies and publishes the state for the mode.
+    restore_mode: DISABLED
     turn_on_action:
       - script.execute:
           id: sen0609_transaction
@@ -568,6 +598,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'true'
+  - id: sen0609_boot_done
+    type: bool
+    restore_value: false
+    initial_value: 'false'
 
 script:
   # Shared presence limits in both modes; require a 0.1 m span.
@@ -603,6 +637,42 @@ script:
       option: string
       state: bool
     then:
+      - if:
+          condition:
+            lambda: return job == "boot";
+          then:
+            - delay: 3s
+            - logger.log: "Starting SEN0609 at boot"
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            # UART presence output is off at boot (it is not restored).
+            - uart.write: "setUartOutput 1 0"
+            - lambda: id(uart_presence_output).publish_state(false);
+            - delay: 1s
+            # UART target output follows the mode: Distance and Speed needs it.
+            - if:
+                condition:
+                  lambda: 'return id(sen0609_presence_mode);'
+                then:
+                  - uart.write: "setUartOutput 2 0"
+                  - lambda: id(uart_target_output).publish_state(false);
+                else:
+                  - uart.write: "setUartOutput 2 1 1 1"
+                  - lambda: id(uart_target_output).publish_state(true);
+            - delay: 1s
+            - uart.write: "saveConfig"
+            - delay: 3s
+            # Sends sensorStart, checks the reply, retries, and publishes mmwave_sensor.
+            - script.execute: radar_verified_start
+            - script.wait: radar_verified_start
+            - lambda: id(sen0609_boot_done) = true;
+      - if:
+          condition:
+            lambda: return job == "verified_start";
+          then:
+            - script.execute: radar_verified_start
+            - script.wait: radar_verified_start
       - if:
           condition:
             lambda: return job == "mmwave_mode_set_action";
@@ -667,13 +737,21 @@ script:
           condition:
             lambda: return job == "mmwave_sensor_turn_on_action";
           then:
-            - uart.write: "sensorStart"
-            - delay: 1s
+            - if:
+                condition:
+                  lambda: return id(sen0609_boot_done);
+                then:
+                  - uart.write: "sensorStart"
+                  - lambda: id(mmwave_sensor).publish_state(true);
+                  - delay: 1s
+                else:
+                  - logger.log: "sensorStart deferred to the boot job"
       - if:
           condition:
             lambda: return job == "mmwave_sensor_turn_off_action";
           then:
             - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
             - delay: 1s
       - if:
           condition:
@@ -884,3 +962,21 @@ script:
                 id(mmwave_threshold_factor).publish_state(5.0);
                 id(uart_target_output).publish_state(false);
                 id(mmwave_led).turn_on().perform();
+      # Every job ends with a gap after its last write so the next queued
+      # job's first command is never sent back to back with it.
+      - delay: 500ms
+
+  # Called from Wi-Fi on_connect (everything-presence-one-base.yaml). Only
+  # queues a verified start when boot has finished and the queue is idle.
+  - id: radar_on_connect_start
+    then:
+      - if:
+          condition:
+            lambda: return id(sen0609_boot_done) && !id(sen0609_transaction).is_running();
+          then:
+            - script.execute:
+                id: sen0609_transaction
+                job: verified_start
+                value: 0.0
+                option: ''
+                state: false

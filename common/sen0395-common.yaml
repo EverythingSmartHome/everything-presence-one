@@ -1,3 +1,21 @@
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      # Single, serialised boot job: wait for the module, then stop/start it so
+      # the radar always ends up running and the switch reflects that.
+      - script.execute:
+          id: sen0395_transaction
+          job: boot
+          value: 0.0
+          state: false
+
+globals:
+  - id: sen0395_boot_done
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+
 button:
   - platform: template
     name: Restart mmWave sensor
@@ -5,7 +23,11 @@ button:
     entity_category: config
     internal: true
     on_press:
-      - uart.write: "resetSystem"
+      - script.execute:
+          id: sen0395_transaction
+          job: restart_mmwave_on_press
+          value: 0.0
+          state: false
   - platform: template
     name: Restart
     icon: mdi:restart
@@ -13,6 +35,7 @@ button:
     disabled_by_default: True
     on_press:
       - button.press: restart_mmwave
+      - script.wait: sen0395_transaction
       - button.press: restart_internal
   - platform: template
     name: Factory reset mmWave
@@ -21,11 +44,11 @@ button:
     internal: ${factory_reset_disabled}
     entity_category: config
     on_press:
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
-      - uart.write: "resetCfg"
-      - delay: 3s
-      - switch.turn_on: mmwave_sensor
+      - script.execute:
+          id: sen0395_transaction
+          job: factory_reset_mmwave_on_press
+          value: 0.0
+          state: false
 
 light:
   - platform: binary
@@ -39,19 +62,19 @@ output:
     id: mmwave_led_output
     type: binary
     write_action:
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
+      # LightState::setup always writes once; skip that write so it does not
+      # stop/save/start the radar while it is booting.
       - if:
           condition:
-            lambda: !lambda return state;
+            lambda: return id(sen0395_boot_done);
           then:
-            - uart.write: "setLedMode 1 0"
+            - script.execute:
+                id: sen0395_transaction
+                job: mmwave_led_output_write_action
+                value: 0.0
+                state: !lambda return state;
           else:
-            - uart.write: "setLedMode 1 1"
-      - delay: 1s
-      - uart.write: "saveConfig"
-      - delay: 3s
-      - switch.turn_on: mmwave_sensor
+            - logger.log: "mmWave LED write skipped during boot"
 
 number:
   - platform: template
@@ -69,15 +92,11 @@ number:
     mode: slider
     set_action:
       - logger.log: "Off latency set"
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
-      - uart.write: !lambda |-
-          std::string mss = "setLatency " + to_string(id(mmwave_on_latency).state) + " " + to_string(id(mmwave_off_latency).state);
-          return std::vector<unsigned char>(mss.begin(), mss.end());
-      - delay: 1s
-      - uart.write: "saveCfg 0x45670123 0xCDEF89AB 0x956128C6 0xDF54AC89"
-      - delay: 1s
-      - switch.turn_on: mmwave_sensor
+      - script.execute:
+          id: sen0395_transaction
+          job: set_latency
+          value: !lambda return x;
+          state: false
 
   - platform: template
     name: mmWave on latency
@@ -94,15 +113,11 @@ number:
     mode: slider
     set_action:
       - logger.log: "On latency set"
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
-      - uart.write: !lambda |-
-          std::string mss = "setLatency " + to_string(id(mmwave_on_latency).state) + " " + to_string(id(mmwave_off_latency).state);
-          return std::vector<unsigned char>(mss.begin(), mss.end());
-      - delay: 1s
-      - uart.write: "saveCfg 0x45670123 0xCDEF89AB 0x956128C6 0xDF54AC89"
-      - delay: 1s
-      - switch.turn_on: mmwave_sensor
+      - script.execute:
+          id: sen0395_transaction
+          job: set_latency
+          value: !lambda return x;
+          state: false
 
   - platform: template
     name: mmWave sensitivity
@@ -117,15 +132,11 @@ number:
     restore_value: true
     set_action:
       - logger.log: "Sensitivity set"
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
-      - uart.write:
-          !lambda std::string mss = "setSensitivity " + to_string((int)x);
-          return std::vector<unsigned char>(mss.begin(), mss.end());
-      - delay: 1s
-      - uart.write: "saveConfig"
-      - delay: 1s
-      - switch.turn_on: mmwave_sensor
+      - script.execute:
+          id: sen0395_transaction
+          job: set_sensitivity
+          value: !lambda return x;
+          state: false
 
 switch:
   - platform: template
@@ -136,11 +147,17 @@ switch:
     optimistic: true
     restore_mode: DISABLED
     turn_on_action:
-      - uart.write: "sensorStart"
-      - delay: 1s
+      - script.execute:
+          id: sen0395_transaction
+          job: mmwave_sensor_turn_on_action
+          value: 0.0
+          state: false
     turn_off_action:
-      - uart.write: "sensorStop"
-      - delay: 1s
+      - script.execute:
+          id: sen0395_transaction
+          job: mmwave_sensor_turn_off_action
+          value: 0.0
+          state: false
 
   - platform: template
     name: UART presence output
@@ -148,21 +165,211 @@ switch:
     entity_category: config
     internal: ${uart_presence_output_disabled}
     optimistic: true
+    # No restore: restoring would run the stop/save/start chain at every boot.
+    restore_mode: DISABLED
     turn_on_action:
       - logger.log: "UART Presence Output On"
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
-      - uart.write: "setUartOutput 1 1"
-      - delay: 1s
-      - uart.write: "saveConfig"
-      - delay: 3s
-      - switch.turn_on: mmwave_sensor
+      - script.execute:
+          id: sen0395_transaction
+          job: uart_presence_output_turn_on_action
+          value: 0.0
+          state: false
     turn_off_action:
       - logger.log: "UART Presence Output Off"
-      - switch.turn_off: mmwave_sensor
-      - delay: 1s
-      - uart.write: "setUartOutput 1 0"
-      - delay: 1s
-      - uart.write: "saveConfig"
-      - delay: 3s
-      - switch.turn_on: mmwave_sensor
+      - script.execute:
+          id: sen0395_transaction
+          job: uart_presence_output_turn_off_action
+          value: 0.0
+          state: false
+
+script:
+  # Every command sent to the SEN0395 goes through this queue so command
+  # chains never interleave on the UART. Jobs write to the UART directly and
+  # only publish the mmwave_sensor state; never call switch.turn_on/off here,
+  # that would enqueue another job.
+  - id: sen0395_transaction
+    mode: queued
+    max_runs: 20
+    parameters:
+      job: string
+      value: float
+      state: bool
+    then:
+      - if:
+          condition:
+            lambda: return job == "boot";
+          then:
+            - delay: 3s
+            - logger.log: "Starting SEN0395 at boot"
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            # UART presence output is off at boot (it is not restored).
+            - uart.write: "setUartOutput 1 0"
+            - lambda: id(uart_presence_output).publish_state(false);
+            - delay: 1s
+            # Variant-specific UART target output: stable off, beta on.
+            - script.execute:
+                id: sen0395_variant_transaction
+                job: boot_configure
+                value: 0.0
+                state: false
+            - script.wait: sen0395_variant_transaction
+            - uart.write: "saveConfig"
+            - delay: 3s
+            # Sends sensorStart, checks the reply, retries, and publishes mmwave_sensor.
+            - script.execute: radar_verified_start
+            - script.wait: radar_verified_start
+            - lambda: id(sen0395_boot_done) = true;
+      - if:
+          condition:
+            lambda: return job == "verified_start";
+          then:
+            - script.execute: radar_verified_start
+            - script.wait: radar_verified_start
+      - if:
+          condition:
+            lambda: return job == "mmwave_sensor_turn_on_action";
+          then:
+            - if:
+                condition:
+                  lambda: return id(sen0395_boot_done);
+                then:
+                  - uart.write: "sensorStart"
+                  - lambda: id(mmwave_sensor).publish_state(true);
+                  - delay: 1s
+                else:
+                  - logger.log: "sensorStart deferred to the boot job"
+      - if:
+          condition:
+            lambda: return job == "mmwave_sensor_turn_off_action";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "mmwave_led_output_write_action";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            - if:
+                condition:
+                  lambda: return state;
+                then:
+                  - uart.write: "setLedMode 1 0"
+                else:
+                  - uart.write: "setLedMode 1 1"
+            - delay: 1s
+            - uart.write: "saveConfig"
+            - delay: 3s
+            - uart.write: "sensorStart"
+            - lambda: id(mmwave_sensor).publish_state(true);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "set_latency";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            - uart.write: !lambda |-
+                std::string mss = "setLatency " + to_string(id(mmwave_on_latency).state) + " " + to_string(id(mmwave_off_latency).state);
+                return std::vector<unsigned char>(mss.begin(), mss.end());
+            - delay: 1s
+            - uart.write: "saveCfg 0x45670123 0xCDEF89AB 0x956128C6 0xDF54AC89"
+            - delay: 1s
+            - uart.write: "sensorStart"
+            - lambda: id(mmwave_sensor).publish_state(true);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "set_sensitivity";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            - uart.write: !lambda |-
+                std::string mss = "setSensitivity " + to_string((int)value);
+                return std::vector<unsigned char>(mss.begin(), mss.end());
+            - delay: 1s
+            - uart.write: "saveConfig"
+            - delay: 1s
+            - uart.write: "sensorStart"
+            - lambda: id(mmwave_sensor).publish_state(true);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "uart_presence_output_turn_on_action";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            - uart.write: "setUartOutput 1 1"
+            - delay: 1s
+            - uart.write: "saveConfig"
+            - delay: 3s
+            - uart.write: "sensorStart"
+            - lambda: id(mmwave_sensor).publish_state(true);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "uart_presence_output_turn_off_action";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            - uart.write: "setUartOutput 1 0"
+            - delay: 1s
+            - uart.write: "saveConfig"
+            - delay: 3s
+            - uart.write: "sensorStart"
+            - lambda: id(mmwave_sensor).publish_state(true);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "factory_reset_mmwave_on_press";
+          then:
+            - uart.write: "sensorStop"
+            - lambda: id(mmwave_sensor).publish_state(false);
+            - delay: 1s
+            - uart.write: "resetCfg"
+            - delay: 3s
+            - uart.write: "sensorStart"
+            - lambda: id(mmwave_sensor).publish_state(true);
+            - delay: 1s
+      - if:
+          condition:
+            lambda: return job == "restart_mmwave_on_press";
+          then:
+            - uart.write: "resetSystem"
+      # Jobs that use variant-specific entities (stable / beta files).
+      - if:
+          condition:
+            lambda: |-
+              return job.rfind("variant_", 0) == 0;
+          then:
+            - script.execute:
+                id: sen0395_variant_transaction
+                job: !lambda return job;
+                value: !lambda return value;
+                state: !lambda return state;
+            - script.wait: sen0395_variant_transaction
+      # Every job ends with a gap after its last write so the next queued
+      # job's first command is never sent back to back with it.
+      - delay: 500ms
+
+  # Called from Wi-Fi on_connect (everything-presence-one-base.yaml). Only
+  # queues a verified start when boot has finished and the queue is idle.
+  - id: radar_on_connect_start
+    then:
+      - if:
+          condition:
+            lambda: return id(sen0395_boot_done) && !id(sen0395_transaction).is_running();
+          then:
+            - script.execute:
+                id: sen0395_transaction
+                job: verified_start
+                value: 0.0
+                state: false
