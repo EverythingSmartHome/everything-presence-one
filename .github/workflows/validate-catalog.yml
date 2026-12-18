@@ -5,6 +5,7 @@ on:
     paths:
       - '**.yaml'
       - 'scripts/**'
+      - 'release-notes.json'
       - '.github/workflows/publish.yml'
       - '.github/workflows/validate-catalog.yml'
 
@@ -20,6 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-wifi-power.js
+      - run: node scripts/test-release-notes.js
       - name: Generate firmware index
         run: |
           mkdir -p "$RUNNER_TEMP/ep1-index"

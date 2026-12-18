@@ -16,6 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { applyReleaseNotes } = require('./release-notes');
 
 // Configuration
 const PRODUCT_ID = 'everything-presence-one';
@@ -261,6 +262,7 @@ function generateFirmwareIndex() {
   }
 
   // Write the output
+  applyReleaseNotes(firmwareIndex, args.outputDir, require('../release-notes.json'));
   const outputPath = path.join(args.outputDir, 'firmware-index.json');
   fs.writeFileSync(outputPath, JSON.stringify(firmwareIndex, null, 2));
 
