@@ -1,3 +1,6 @@
+packages:
+  sen0395_startup: !include sen0395-startup.yaml
+
 uart:
   id: uart_bus
   tx_pin: GPIO13
