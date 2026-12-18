@@ -217,11 +217,16 @@ script:
             - script.wait: sen0395_variant_transaction
             - uart.write: "saveConfig"
             - delay: 3s
-            - uart.write: "sensorStart"
-            - delay: 1s
-            - lambda: |-
-                id(sen0395_boot_done) = true;
-                id(mmwave_sensor).publish_state(true);
+            # Sends sensorStart, checks the reply, retries, and publishes mmwave_sensor.
+            - script.execute: radar_verified_start
+            - script.wait: radar_verified_start
+            - lambda: id(sen0395_boot_done) = true;
+      - if:
+          condition:
+            lambda: return job == "verified_start";
+          then:
+            - script.execute: radar_verified_start
+            - script.wait: radar_verified_start
       - if:
           condition:
             lambda: return job == "mmwave_sensor_turn_on_action";
@@ -351,3 +356,20 @@ script:
                 value: !lambda return value;
                 state: !lambda return state;
             - script.wait: sen0395_variant_transaction
+      # Every job ends with a gap after its last write so the next queued
+      # job's first command is never sent back to back with it.
+      - delay: 500ms
+
+  # Called from Wi-Fi on_connect (everything-presence-one-base.yaml). Only
+  # queues a verified start when boot has finished and the queue is idle.
+  - id: radar_on_connect_start
+    then:
+      - if:
+          condition:
+            lambda: return id(sen0395_boot_done) && !id(sen0395_transaction).is_running();
+          then:
+            - script.execute:
+                id: sen0395_transaction
+                job: verified_start
+                value: 0.0
+                state: false

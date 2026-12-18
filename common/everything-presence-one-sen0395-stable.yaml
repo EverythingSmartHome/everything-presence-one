@@ -9,7 +9,20 @@ uart:
     after:
       delimiter: "\n"
     sequence:
-      - lambda: UARTDebug::log_string(direction, bytes);
+      - lambda: |-
+          UARTDebug::log_string(direction, bytes);
+
+          // Command replies, used by radar_verified_start.
+          if (direction == UART_DIRECTION_RX) {
+            std::string line(bytes.begin(), bytes.end());
+            if (line.find("sensor started already") != std::string::npos) {
+              id(radar_last_reply) = "started already";
+            } else if (line.find("Done") != std::string::npos) {
+              id(radar_last_reply) = "Done";
+            } else if (line.find("Error") != std::string::npos) {
+              id(radar_last_reply) = "Error";
+            }
+          }
 
 binary_sensor:
   - platform: gpio

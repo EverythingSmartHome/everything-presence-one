@@ -19,6 +19,18 @@ uart:
 
             std::string line(bytes.begin(), bytes.end());
 
+            // Command replies, used by radar_verified_start. They do not end
+            // in the "*\r\n" delimiter, so search anywhere in the buffer.
+            if (direction == UART_DIRECTION_RX) {
+              if (line.find("sensor started already") != std::string::npos) {
+                id(radar_last_reply) = "started already";
+              } else if (line.find("Done") != std::string::npos) {
+                id(radar_last_reply) = "Done";
+              } else if (line.find("Error") != std::string::npos) {
+                id(radar_last_reply) = "Error";
+              }
+            }
+
             if (line.substr(0, 6) == "$JYRPO") {
                 size_t pos = 0;
                 std::vector<std::string> v;
