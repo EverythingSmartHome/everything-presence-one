@@ -1,0 +1,8 @@
+{
+  "1.3.0": {
+    "sen0609": {
+      "summary": "Breaking change — Distance and Speed mode is removed. Check automations using target readings, the mode selector, or mmWave enable and UART switches. Presence Detection remains available. Settings now reflect radar readback.",
+      "release_url": "https://github.com/EverythingSmartHome/everything-presence-one/pull/354"
+    }
+  }
+}
