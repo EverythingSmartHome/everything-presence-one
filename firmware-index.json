@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-19T01:04:24.766Z",
+  "generatedAt": "2026-12-19T01:33:33.208Z",
   "product": {
     "id": "everything-presence-one",
     "displayName": "Everything Presence One",
-    "latestVersion": "1.2.18"
+    "latestVersion": "1.3.0"
   },
   "firmwares": [
     {
-      "version": "1.2.18",
+      "version": "1.3.0",
       "channel": "stable",
       "releaseDate": "2026-12-19",
-      "releaseNotes": "",
+      "releaseNotes": "SEN0609 only — The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
       "minPreviousVersion": "1.0.0",
       "variants": [
         {
@@ -26,7 +26,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-ble-co2-rev1.6",
@@ -40,7 +41,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-ble-co2",
@@ -54,7 +56,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-ble-rev1.3",
@@ -68,7 +71,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-ble-rev1.6",
@@ -82,7 +86,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-ble",
@@ -96,7 +101,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-co2-rev1.3",
@@ -110,7 +116,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-co2-rev1.6",
@@ -124,7 +131,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-co2",
@@ -138,7 +146,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-rev1.3",
@@ -152,7 +161,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-rev1.6",
@@ -166,7 +176,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-sen0609-ble-co2-rev1.6",
@@ -180,7 +191,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-ble-co2",
@@ -194,7 +207,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-ble-rev1.6",
@@ -208,7 +223,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-ble",
@@ -222,7 +239,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-co2-rev1.6",
@@ -236,7 +255,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-co2",
@@ -250,7 +271,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-rev1.6",
@@ -264,7 +287,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609",
@@ -278,7 +303,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "everything-presence-one",
@@ -292,12 +319,13 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "stable"
-          }
+          },
+          "releaseNotes": ""
         }
       ]
     },
     {
-      "version": "1.2.18",
+      "version": "1.3.0",
       "channel": "beta",
       "releaseDate": "2026-12-19",
       "releaseNotes": "",
@@ -315,7 +343,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-ble-co2-rev1.6",
@@ -329,7 +358,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-ble-co2",
@@ -343,7 +373,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-ble-rev1.3",
@@ -357,7 +388,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-ble-rev1.6",
@@ -371,7 +403,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-ble",
@@ -385,7 +418,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-co2-rev1.3",
@@ -399,7 +433,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-co2-rev1.6",
@@ -413,7 +448,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-co2",
@@ -427,7 +463,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-rev1.3",
@@ -441,7 +478,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta-rev1.6",
@@ -455,7 +493,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         },
         {
           "id": "ep1-beta",
@@ -469,15 +508,16 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "standard",
             "firmware_channel": "beta"
-          }
+          },
+          "releaseNotes": ""
         }
       ]
     },
     {
-      "version": "1.2.18",
+      "version": "1.3.0",
       "channel": "stable-wifi11",
       "releaseDate": "2026-12-19",
-      "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile.",
+      "releaseNotes": "SEN0609 only — The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
       "minPreviousVersion": "1.0.0",
       "variants": [
         {
@@ -492,7 +532,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-ble-co2-rev1.6-wifi11",
@@ -506,7 +547,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-ble-co2-wifi11",
@@ -520,7 +562,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-ble-rev1.3-wifi11",
@@ -534,7 +577,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-ble-rev1.6-wifi11",
@@ -548,7 +592,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-ble-wifi11",
@@ -562,7 +607,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-co2-rev1.3-wifi11",
@@ -576,7 +622,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-co2-rev1.6-wifi11",
@@ -590,7 +637,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-co2-wifi11",
@@ -604,7 +652,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-rev1.3-wifi11",
@@ -618,7 +667,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-rev1.6-wifi11",
@@ -632,7 +682,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         },
         {
           "id": "ep1-sen0609-ble-co2-rev1.6-wifi11",
@@ -646,7 +697,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-ble-co2-wifi11",
@@ -660,7 +713,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-ble-rev1.6-wifi11",
@@ -674,7 +729,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-ble-wifi11",
@@ -688,7 +745,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-co2-rev1.6-wifi11",
@@ -702,7 +761,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-co2-wifi11",
@@ -716,7 +777,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-rev1.6-wifi11",
@@ -730,7 +793,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-sen0609-wifi11",
@@ -744,7 +809,9 @@
             "sensor_variant": "sen0609",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+          "releaseUrl": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
         },
         {
           "id": "ep1-wifi11",
@@ -758,7 +825,8 @@
             "sensor_variant": "sen0395",
             "wifi_power_profile": "wifi11",
             "firmware_channel": "stable-wifi11"
-          }
+          },
+          "releaseNotes": "Support-only 11 dBm Wi-Fi transmit power profile."
         }
       ]
     }

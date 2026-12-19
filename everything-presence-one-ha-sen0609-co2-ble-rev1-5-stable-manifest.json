@@ -1,6 +1,6 @@
 {
   "name": "Everything Presence One - SEN0609 - HA - BLE - CO2 - Stable",
-  "version": "1.2.18",
+  "version": "1.3.0",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,9 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-sen0609-ble-co2-esp32/everything-presence-one-esp32.ota.bin",
-        "md5": "3b407d9780f1db99f5ce0668934d4779"
+        "md5": "19d17a4ff0f82856797e5ba48c4fe8c6",
+        "summary": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
+        "release_url": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
       },
       "parts": [
         {

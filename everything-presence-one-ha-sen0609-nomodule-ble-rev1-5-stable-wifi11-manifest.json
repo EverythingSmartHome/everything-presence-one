@@ -1,6 +1,6 @@
 {
   "name": "Everything Presence One - SEN0609 - HA - BLE - Stable - WiFi 11 dBm",
-  "version": "1.2.18",
+  "version": "1.3.0",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,9 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-sen0609-ble-esp32-wifi11/everything-presence-one-esp32.ota.bin",
-        "md5": "4ddcd81a6892ef65d40bc02b3669443f"
+        "md5": "9a22525700e6e1d31f623d692eff6c14",
+        "summary": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.\n\nSupport-only 11 dBm Wi-Fi transmit power profile.",
+        "release_url": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
       },
       "parts": [
         {
