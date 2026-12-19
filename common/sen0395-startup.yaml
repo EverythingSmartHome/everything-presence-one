@@ -1,0 +1,69 @@
+# Load before Bluetooth so its Wi-Fi delay cannot postpone radar startup.
+wifi:
+  on_connect:
+    # Defined by the sensor package: queues a verified start once boot has
+    # finished and no other radar command is running.
+    - script.execute: radar_on_connect_start
+
+globals:
+  # Last command reply seen on the radar UART ("Done", "started already",
+  # "Error"); set by the sensor package's uart.debug lambda.
+  - id: radar_last_reply
+    type: std::string
+    restore_value: false
+    initial_value: '""'
+  - id: radar_start_ok
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  - id: radar_start_attempts
+    type: int
+    restore_value: false
+    initial_value: '0'
+
+script:
+  # Send sensorStart and confirm the module is running. Run only from inside
+  # the sensor package's queued transaction (script.execute + script.wait).
+  # One attempt plus up to 3 retries, 2s apart; the switch shows the result.
+  - id: radar_verified_start
+    then:
+      - lambda: |-
+          id(radar_start_ok) = false;
+          id(radar_start_attempts) = 0;
+      - while:
+          condition:
+            lambda: return !id(radar_start_ok) && id(radar_start_attempts) < 4;
+          then:
+            - if:
+                condition:
+                  lambda: return id(radar_start_attempts) > 0;
+                then:
+                  - logger.log:
+                      format: "sensorStart not confirmed (reply: '%s'), retrying"
+                      args: ['id(radar_last_reply).c_str()']
+                      level: WARN
+                  - delay: 2s
+            - lambda: |-
+                id(radar_last_reply) = "";
+                id(radar_start_attempts) += 1;
+            - uart.write: "sensorStart"
+            - wait_until:
+                condition:
+                  lambda: return !id(radar_last_reply).empty();
+                timeout: 2s
+            - lambda: |-
+                id(radar_start_ok) = id(radar_last_reply) == "Done" ||
+                                     id(radar_last_reply) == "started already";
+      - if:
+          condition:
+            lambda: return id(radar_start_ok);
+          then:
+            - logger.log: "mmWave sensor start confirmed"
+            - lambda: id(mmwave_sensor).publish_state(true);
+          else:
+            - logger.log:
+                format: "mmWave sensor did not confirm sensorStart after %d attempts"
+                args: ['id(radar_start_attempts)']
+                level: WARN
+            - lambda: id(mmwave_sensor).publish_state(false);
+      - delay: 500ms

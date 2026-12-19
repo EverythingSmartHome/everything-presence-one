@@ -360,7 +360,7 @@ script:
       # job's first command is never sent back to back with it.
       - delay: 500ms
 
-  # Called from Wi-Fi on_connect (everything-presence-one-base.yaml). Only
+  # Called from Wi-Fi on_connect (sen0395-startup.yaml). Only
   # queues a verified start when boot has finished and the queue is idle.
   - id: radar_on_connect_start
     then:
