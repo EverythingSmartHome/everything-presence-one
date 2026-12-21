@@ -286,7 +286,7 @@ number:
     icon: "mdi:thermometer"
     entity_category: config
     on_value:
-      - lambda: 'id(shtc3_sensor).update();'
+      - lambda: 'if (App.is_setup_complete()) id(shtc3_sensor).update();'
   - platform: template
     name: "Humidity Offset"
     id: humidity_offset_ui
@@ -302,7 +302,7 @@ number:
     icon: "mdi:water-percent"
     entity_category: config
     on_value:
-      - lambda: 'id(shtc3_sensor).update();'
+      - lambda: 'if (App.is_setup_complete()) id(shtc3_sensor).update();'
   - platform: template
     name: "Illuminance Offset"
     id: illuminance_offset_ui
