@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-sen0609-esp32/everything-presence-one-esp32.ota.bin",
-        "md5": "fc113c0062071c30575b157de074a70e",
+        "md5": "9eca6b0a108742d932157761383cfc67",
         "summary": "The EP1 now reads settings from the radar and groups rapid edits. Displayed values may change.\n\nBreaking change — Distance and Speed mode is removed. Check automations using target readings or radar controls.",
         "release_url": "https://github.com/EverythingSmartHome/everything-presence-one/blob/main/release-notes/1.3.0.md"
       },
