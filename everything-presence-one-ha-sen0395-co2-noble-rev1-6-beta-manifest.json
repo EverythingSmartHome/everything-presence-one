@@ -1,6 +1,6 @@
 {
   "name": "Everything Presence One - HA - Beta - CO2 - Rev1.6",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "everything-presence-one-beta-co2-rev1.6-esp32/everything-presence-one-esp32.ota.bin",
-        "md5": "5b36b26f486ecea081a577c7e94ff1ff"
+        "md5": "6c9885f4c280ec9efa48d4cbe98aaf84"
       },
       "parts": [
         {
